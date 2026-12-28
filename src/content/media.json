@@ -1,0 +1,43 @@
+{
+  "assets": {
+    "exercises": "assets/images/exercises.svg"
+  },
+  "alt": {
+    "move-10": "gym.exercises.move-10.alt",
+    "move-8": "gym.exercises.move-8.alt",
+    "move-9": "gym.exercises.move-9.alt",
+    "move-19": "gym.exercises.move-19.alt",
+    "move-6": "gym.exercises.move-6.alt",
+    "move-7": "gym.exercises.move-7.alt",
+    "move-5": "gym.exercises.move-5.alt",
+    "move-23": "gym.exercises.move-23.alt",
+    "move-24": "gym.exercises.move-24.alt",
+    "move-25": "gym.exercises.move-25.alt",
+    "move-26": "gym.exercises.move-26.alt",
+    "move-28": "gym.exercises.move-28.alt",
+    "move-A": "gym.exercises.move-A.alt",
+    "move-C": "gym.exercises.move-C.alt",
+    "move-B": "gym.exercises.move-B.alt",
+    "move-27": "gym.exercises.move-27.alt",
+    "move-29": "gym.exercises.move-29.alt",
+    "move-30": "gym.exercises.move-30.alt",
+    "move-1": "gym.exercises.move-1.alt",
+    "move-2": "gym.exercises.move-2.alt",
+    "move-12": "gym.exercises.move-12.alt",
+    "move-11": "gym.exercises.move-11.alt",
+    "move-4": "gym.exercises.move-4.alt",
+    "move-15": "gym.exercises.move-15.alt",
+    "move-16": "gym.exercises.move-16.alt",
+    "move-13": "gym.exercises.move-13.alt",
+    "move-14": "gym.exercises.move-14.alt",
+    "move-18": "gym.exercises.move-18.alt",
+    "move-3": "gym.exercises.move-3.alt",
+    "move-21": "gym.exercises.move-21.alt",
+    "move-22": "gym.exercises.move-22.alt",
+    "move-20": "gym.exercises.move-20.alt",
+    "move-17": "gym.exercises.move-17.alt",
+    "move-31": "gym.exercises.move-31.alt",
+    "move-32": "gym.exercises.move-32.alt"
+  },
+  "videos": {}
+}

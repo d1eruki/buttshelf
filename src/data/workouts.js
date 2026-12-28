@@ -1,0 +1,56 @@
+export const week = [
+  {
+    id: "mon",
+    moves: [
+      { id: "warmup-mon", choices: ["warmup-mon"] },
+      { id: "move-10", choices: ["move-10"] },
+      { id: "move-8", choices: ["move-8", "move-9"] },
+      { id: "move-19", choices: ["move-19"] },
+      { id: "move-6", choices: ["move-6", "move-7"] },
+      { id: "move-5", choices: ["move-5"] },
+      { id: "cardio-mon", choices: ["cardio-mon"] },
+    ],
+  },
+  {
+    id: "tue",
+    moves: [
+      { id: "warmup-tue", choices: ["warmup-tue"] },
+      { id: "move-23", choices: ["move-23", "move-24", "move-25"] },
+      { id: "move-26", choices: ["move-26", "move-28"] },
+      { id: "move-A", choices: ["move-A", "move-C"] },
+      { id: "move-B", choices: ["move-B"] },
+      { id: "move-27", choices: ["move-27"] },
+      { id: "move-29", choices: ["move-29"] },
+      { id: "move-30", choices: ["move-30"] },
+    ],
+  },
+  { id: "wed" },
+  {
+    id: "thu",
+    moves: [
+      { id: "warmup-thu", choices: ["warmup-thu"] },
+      { id: "move-1", choices: ["move-1", "move-2"] },
+      { id: "move-12", choices: ["move-12", "move-11"] },
+      { id: "move-4", choices: ["move-4"] },
+      { id: "move-15", choices: ["move-15"] },
+      { id: "move-16", choices: ["move-16"] },
+      { id: "cardio-thu", choices: ["cardio-thu"] },
+    ],
+  },
+  { id: "fri" },
+  {
+    id: "sat",
+    moves: [
+      { id: "warmup-sat", choices: ["warmup-sat"] },
+      { id: "move-13", choices: ["move-13", "move-14", "move-18"] },
+      { id: "move-3", choices: ["move-3"] },
+      { id: "move-21", choices: ["move-21", "move-22"] },
+      { id: "move-20", choices: ["move-20"] },
+      { id: "move-17", choices: ["move-17"] },
+      { id: "move-31", choices: ["move-31"] },
+      { id: "move-32", choices: ["move-32"] },
+      { id: "cardio-sat", choices: ["cardio-sat"] },
+    ],
+  },
+  { id: "sun" },
+];
