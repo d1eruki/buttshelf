@@ -4,15 +4,28 @@ import Hero from "./Hero.vue";
 import Calculator from "./Calculator.vue";
 </script>
 <template>
-  <section id="food">
-    <div class="hero">
-      <Hero id="nutrition-title" :title="$t('food.calculator.title')" />
-      <p>{{ $t("food.intro") }}</p>
-    </div>
+  <section
+    id="food"
+    class="grid min-h-svh grid-cols-1 content-center justify-items-center -mx-(--gutter) px-(--gutter) overflow-x-clip text-center gap-y-6"
+  >
+    <Hero
+      title-id="nutrition-title"
+      :title="$t('food.calculator.title')"
+      :intro="$t('food.intro')"
+    />
+  </section>
+  <section
+    class="grid min-h-svh grid-cols-1 content-start py-12 mobile:py-8"
+    aria-labelledby="nutrition-title"
+  >
     <Calculator />
-    <div class="food-columns grid grid-cols-2">
-      <article>
-        <h3>{{ $t("food.diet.title") }}</h3>
+    <div class="grid grid-cols-2 gap-x-[6%] mobile:block">
+      <article class="mobile:not-first:mt-9">
+        <h3
+          class="mt-0 mb-6.5 text-[clamp(28px,3vw,41px)] leading-[1.04] tracking-tighter text-balance"
+        >
+          {{ $t("food.diet.title") }}
+        </h3>
         <p v-for="key in ['breakfast', 'dinner', 'nori']" :key="key">
           {{ $t("food.diet." + key) }}
         </p>
@@ -32,8 +45,12 @@ import Calculator from "./Calculator.vue";
           ></i18n-t
         >
       </article>
-      <article>
-        <h3>{{ $t("food.finds.title") }}</h3>
+      <article class="mobile:not-first:mt-9">
+        <h3
+          class="mt-0 mb-6.5 text-[clamp(28px,3vw,41px)] leading-[1.04] tracking-tighter text-balance"
+        >
+          {{ $t("food.finds.title") }}
+        </h3>
         <p v-for="(item, id) in $tm('food.finds.items')" :key="id">
           <strong class="text-accent">{{ item.title }}</strong> {{ item.body }}
         </p>

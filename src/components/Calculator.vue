@@ -106,17 +106,21 @@ const result = computed(() => {
 </script>
 <template>
   <form
-    class="nutrition"
+    class="my-9 py-7.5"
     aria-labelledby="nutrition-title"
     autocomplete="off"
     @submit.prevent
     @reset.prevent="reset"
   >
-    <p>{{ copy.intro }}</p>
-    <div class="parameters grid grid-cols-4 gap-4">
-      <label v-for="(field, key) in copy.fields" :key="key"
+    <p class="mt-0 mb-5">{{ copy.intro }}</p>
+    <div class="grid grid-cols-4 gap-4 compact:grid-cols-2 compact:gap-3">
+      <label
+        class="text-caption font-bold nth-last-[-n+2]:col-span-2"
+        v-for="(field, key) in copy.fields"
+        :key="key"
         >{{ field.label
         }}<select
+          class="mt-1.25 block min-h-11.5 w-full rounded-xl border border-solid border-ink bg-paper px-2.5 py-2 font-sans text-[17px] font-normal text-ink"
           v-if="field.options"
           v-model="fields[key]"
           :name="key"
@@ -133,6 +137,7 @@ const result = computed(() => {
             {{ label }}
           </option></select
         ><input
+          class="mt-1.25 block min-h-11.5 w-full rounded-xl border border-solid border-ink bg-paper px-2.5 py-2 font-sans text-[17px] font-normal text-ink placeholder:text-ink placeholder:opacity-100 aria-invalid:border-accent aria-invalid:inset-ring aria-invalid:inset-ring-accent"
           v-else
           v-model="fields[key]"
           :name="key"
@@ -143,24 +148,37 @@ const result = computed(() => {
           @input="save"
       /></label>
     </div>
-    <p v-if="activityHint" id="activity-help">{{ activityHint }}</p>
-    <output class="grid grid-cols-4 text-center" aria-atomic="true"
+    <p v-if="activityHint" id="activity-help" class="mt-2.5 mb-5 text-caption">
+      {{ activityHint }}
+    </p>
+    <output
+      class="grid grid-cols-4 bg-paper py-4.5 text-center text-caption compact:text-[13px] [@media(max-width:370px)]:grid-cols-2 [@media(max-width:370px)]:gap-y-3"
+      aria-atomic="true"
       ><span v-for="(title, key) in copy.result" :key="key"
         >{{ title
-        }}<strong>{{
-          result.values ? Math.round(result.values[key]) : "?"
-        }}</strong></span
+        }}<strong
+          class="block text-[clamp(26px,3.5vw,46px)] leading-[1.15] tracking-[-0.04em] tabular-nums text-accent"
+          >{{ result.values ? Math.round(result.values[key]) : "?" }}</strong
+        ></span
       ></output
     >
-    <div class="feedback flex items-center justify-between text-accent">
+    <div
+      class="flex items-center justify-between gap-3.5 text-caption text-accent compact:min-h-[4.5em]"
+    >
       <span role="status">{{ result.message }}</span><button
         type="reset"
+        class="min-h-12 min-w-[149px] cursor-pointer rounded-full border-0 bg-accent px-6 py-0 font-sans text-[19px] font-bold text-paper uppercase enabled:hover:bg-ink enabled:active:bg-[color-mix(in_srgb,var(--color-accent)_70%,var(--color-ink))] disabled:cursor-default disabled:bg-ink/12 disabled:text-ink/65"
         :disabled="!canReset"
       >
         {{ copy.reset }}
       </button>
     </div>
-    <i18n-t keypath="food.calculator.text" scope="global" tag="small">
+    <i18n-t
+      keypath="food.calculator.text"
+      scope="global"
+      tag="small"
+      class="block max-w-[85ch] text-caption"
+    >
       <template #eer
         ><a
           href="https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/equations-estimate-energy-requirement.html"

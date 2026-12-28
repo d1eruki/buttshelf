@@ -1,20 +1,20 @@
-export const week = [
+export const workouts = [
   {
-    id: "mon",
+    id: "posterior",
     moves: [
-      { id: "warmup-mon", choices: ["warmup-mon"] },
+      { id: "warmup-posterior", choices: ["warmup-posterior"] },
       { id: "move-10", choices: ["move-10"] },
       { id: "move-8", choices: ["move-8", "move-9"] },
       { id: "move-19", choices: ["move-19"] },
       { id: "move-6", choices: ["move-6", "move-7"] },
       { id: "move-5", choices: ["move-5"] },
-      { id: "cardio-mon", choices: ["cardio-mon"] },
+      { id: "cardio-posterior", choices: ["cardio-posterior"] },
     ],
   },
   {
-    id: "tue",
+    id: "upper",
     moves: [
-      { id: "warmup-tue", choices: ["warmup-tue"] },
+      { id: "warmup-upper", choices: ["warmup-upper"] },
       { id: "move-23", choices: ["move-23", "move-24", "move-25"] },
       { id: "move-26", choices: ["move-26", "move-28"] },
       { id: "move-A", choices: ["move-A", "move-C"] },
@@ -24,24 +24,24 @@ export const week = [
       { id: "move-30", choices: ["move-30"] },
     ],
   },
-  { id: "wed" },
+  { id: "restAfterUpper" },
   {
-    id: "thu",
+    id: "quads",
     moves: [
-      { id: "warmup-thu", choices: ["warmup-thu"] },
+      { id: "warmup-quads", choices: ["warmup-quads"] },
       { id: "move-1", choices: ["move-1", "move-2"] },
       { id: "move-12", choices: ["move-12", "move-11"] },
       { id: "move-4", choices: ["move-4"] },
       { id: "move-15", choices: ["move-15"] },
       { id: "move-16", choices: ["move-16"] },
-      { id: "cardio-thu", choices: ["cardio-thu"] },
+      { id: "cardio-quads", choices: ["cardio-quads"] },
     ],
   },
-  { id: "fri" },
+  { id: "restAfterQuads" },
   {
-    id: "sat",
+    id: "splitSquats",
     moves: [
-      { id: "warmup-sat", choices: ["warmup-sat"] },
+      { id: "warmup-splitSquats", choices: ["warmup-splitSquats"] },
       { id: "move-13", choices: ["move-13", "move-14", "move-18"] },
       { id: "move-3", choices: ["move-3"] },
       { id: "move-21", choices: ["move-21", "move-22"] },
@@ -49,8 +49,8 @@ export const week = [
       { id: "move-17", choices: ["move-17"] },
       { id: "move-31", choices: ["move-31"] },
       { id: "move-32", choices: ["move-32"] },
-      { id: "cardio-sat", choices: ["cardio-sat"] },
+      { id: "cardio-splitSquats", choices: ["cardio-splitSquats"] },
     ],
   },
-  { id: "sun" },
+  { id: "restAfterSplitSquats" },
 ];

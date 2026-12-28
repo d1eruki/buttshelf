@@ -1,97 +1,114 @@
-<!-- Аккордеон недели с упражнениями и днями отдыха. -->
+<!-- Аккордеон тренировок и отдыха с выбором упражнений. -->
 <script setup>
-import { computed, nextTick, reactive, ref, watch } from "vue";
+import { computed, nextTick, reactive } from "vue";
 import { useI18n } from "vue-i18n";
-import { week } from "../data/workouts.js";
+import { workouts } from "../data/workouts.js";
 import Hero from "./Hero.vue";
+import ExerciseLabel from "./ExerciseLabel.vue";
 import Exercise from "./Exercise.vue";
 
-const props = defineProps({ desktop: Boolean, question: String });
-const emit = defineEmits(["select"]);
+const props = defineProps({
+  desktop: Boolean,
+  current: String,
+  selection: String,
+});
+const emit = defineEmits(["toggle"]);
 const { tm } = useI18n();
 const gym = computed(() => tm("gym"));
-const today = week[(new Date().getDay() + 6) % 7];
-const current = ref(today.id);
-const selections = reactive({});
 const variants = reactive({});
 
-function selected(day) {
-  return selections[day.id] || (props.desktop ? day.moves[0].id : null);
+function selected(workout) {
+  return props.selection || (props.desktop ? workout.moves[0].id : null);
 }
-async function toggleDay(day, event) {
+async function toggleWorkout(workout, event) {
   const button = event.currentTarget;
-  emit("select");
-  current.value = current.value === day.id ? null : day.id;
+  emit("toggle", "workout", workout.id);
   await nextTick();
   if (button.getBoundingClientRect().top < 0)
     button.scrollIntoView({ block: "start", behavior: "instant" });
 }
-function chooseMove(day, id) {
-  emit("select");
-  selections[day.id] = !props.desktop && selected(day) === id ? null : id;
-}
-watch(
-  () => props.question,
-  (question) => {
-    if (question && !props.desktop && current.value)
-      selections[current.value] = null;
-  },
-);
 function choice(move) {
   return variants[move.id] || move.id;
 }
-function label(move) {
-  return gym.value.exercises[choice(move)];
-}
 </script>
 <template>
-  <section id="gym" class="schedule" :aria-label="gym.week">
-    <div v-for="day in week" :key="day.id" class="day">
-      <button
-        type="button"
-        class="day-toggle"
-        :aria-current="day.id === today.id ? 'date' : null"
-        :aria-expanded="current === day.id"
-        :aria-controls="'workout-' + day.id"
-        @click="toggleDay(day, $event)"
+  <section
+    id="gym"
+    class="grid min-h-svh grid-cols-1 content-start py-12 mobile:py-8"
+    :aria-label="gym.label"
+  >
+    <div
+      v-for="(workout, index) in workouts"
+      :key="workout.id"
+      class="border-0 border-b border-solid border-ink/16"
+    >
+      <header
+        class="relative flex w-full items-center justify-between gap-3 cursor-pointer py-[clamp(18px,2.4vw,32px)] text-left text-disclosure/[1.1] font-bold tracking-tighter text-ink [--heading-color:var(--color-ink)] has-aria-expanded:[--heading-color:var(--color-accent)] has-focus-visible:[--heading-color:var(--color-accent)] hover:[--heading-color:var(--color-accent)]"
       >
-        {{ gym.days[day.id].name }}
-        <span aria-hidden="true">{{ current === day.id ? "−" : "+" }}</span>
-      </button>
+        <Hero
+          workout
+          :title-id="'title-' + workout.id"
+          :title="`(${index + 1}) ${gym.workouts[workout.id].title}`"
+        />
+        <button
+          :aria-labelledby="'title-' + workout.id"
+          type="button"
+          class="absolute inset-0 flex w-full cursor-pointer items-center justify-end border-0 bg-transparent p-0 [font:inherit] text-(--heading-color)"
+          :aria-expanded="current === workout.id"
+          :aria-controls="'workout-' + workout.id"
+          @click="toggleWorkout(workout, $event)"
+        >
+          <span class="font-normal" aria-hidden="true">{{
+            current === workout.id ? "−" : "+"
+          }}</span>
+        </button>
+      </header>
       <article
-        :id="'workout-' + day.id"
-        :hidden="current !== day.id"
-        :class="{ split: desktop && day.moves }"
-        :aria-label="gym.days[day.id].name"
+        :id="'workout-' + workout.id"
+        :hidden="current !== workout.id"
+        class="pb-7"
+        :class="{
+          'grid grid-cols-[minmax(0,42fr)_minmax(0,58fr)] items-start gap-x-[clamp(20px,4vw,60px)]':
+            desktop && workout.moves && current === workout.id,
+        }"
+        :aria-labelledby="'title-' + workout.id"
       >
-        <template v-if="current === day.id">
-          <p v-if="!day.moves" class="rest-tip">{{ gym.days[day.id].tip }}</p>
+        <template v-if="current === workout.id">
+          <p
+            v-if="!workout.moves"
+            class="m-0 w-fit rounded-xl bg-ink px-4 py-3 text-caption leading-[1.35] text-paper"
+          >
+            {{ gym.workouts[workout.id].tip }}
+          </p>
           <template v-else>
-            <header class="flex items-center justify-between flex-wrap">
-              <Hero :title="gym.days[day.id].title" />
-              <span class="duration">{{ gym.days[day.id].duration }}</span>
-            </header>
-            <div v-if="desktop" class="exercise-list grid">
+            <span
+              class="col-span-full mb-6.5 block text-[clamp(15px,1.4vw,18px)] leading-[1.3] font-bold whitespace-nowrap text-accent"
+              >{{ gym.workouts[workout.id].duration }}</span
+            >
+            <div v-if="desktop" class="grid">
               <button
-                v-for="move in day.moves"
+                v-for="move in workout.moves"
                 :key="move.id"
                 type="button"
+                class="group/list flex items-center gap-2.5 cursor-pointer border-0 bg-transparent px-2.5 py-4.5 text-left font-sans text-[clamp(16px,1.4vw,19px)] leading-[1.2] font-bold tracking-[-0.03em] text-inherit aria-pressed:bg-ink aria-pressed:text-paper hover:not-aria-pressed:inset-ring-2 hover:not-aria-pressed:inset-ring-accent"
                 :aria-controls="move.id"
-                :aria-pressed="selected(day) === move.id"
-                @click="chooseMove(day, move.id)"
+                :aria-pressed="selected(workout) === move.id"
+                @click="emit('toggle', 'exercise', move.id)"
               >
-                <span :data-pair="gym.exercises[move.id].pair">{{
-                  label(move).name
-                }}</span><b>{{ label(move).count }}</b>
+                <ExerciseLabel
+                  :item="gym.exercises[choice(move)]"
+                  :pair="gym.exercises[move.id].pair"
+                />
               </button>
             </div>
             <Exercise
-              v-for="move in day.moves"
+              v-for="move in workout.moves"
               :key="move.id"
+              :desktop="desktop"
               :move="move"
               :choice="choice(move)"
-              :expanded="selected(day) === move.id"
-              @toggle="chooseMove(day, move.id)"
+              :expanded="selected(workout) === move.id"
+              @toggle="emit('toggle', 'exercise', move.id)"
               @choose="variants[move.id] = $event"
             />
           </template>
