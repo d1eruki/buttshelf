@@ -8,33 +8,78 @@
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body id="top">
-    <header>
-      <a href="#top"
-        ><img
-          src="assets/icons/favicon.svg"
-          width="36"
-          height="36"
-          alt=""
-        />Жопа полочкой</a
-      >
-      <nav>
-        <a href="#gym">Зал</a><a href="#food">Еда</a><a href="#faq">FAQ</a>
-      </nav>
-    </header>
     <main>
+      <section class="hero">
+        <h1><span>Как накачать</span> <span>жопу?</span></h1>
+        <p>Я обладательница метровой жопы и сейчас покажу, как я её качаю.</p>
+      </section>
       <section id="gym">
-        <div class="hero">
-          <h1><span>Как накачать</span> <i>жопу?</i></h1>
-          <p>Я обладательница метровой жопы. Сейчас покажу, как я её качаю.</p>
+        <h2><span>Расписание</span></h2>
+        <div class="week" role="group" aria-label="День недели" hidden>
+          <button
+            type="button"
+            aria-label="Понедельник"
+            aria-controls="workout-mon"
+          >
+            Пн</button
+          ><button
+            type="button"
+            aria-label="Вторник"
+            aria-controls="workout-tue"
+          >
+            Вт</button
+          ><button
+            type="button"
+            aria-label="Среда, отдых"
+            aria-disabled="true"
+            aria-describedby="rest-wed"
+          >
+            Ср</button
+          ><button
+            type="button"
+            aria-label="Четверг"
+            aria-controls="workout-thu"
+          >
+            Чт</button
+          ><button
+            type="button"
+            aria-label="Пятница, отдых"
+            aria-disabled="true"
+            aria-describedby="rest-fri"
+          >
+            Пт</button
+          ><button
+            type="button"
+            aria-label="Суббота"
+            aria-controls="workout-sat"
+          >
+            Сб</button
+          ><button
+            type="button"
+            aria-label="Воскресенье, отдых"
+            aria-disabled="true"
+            aria-describedby="rest-sun"
+          >
+            Вс
+          </button>
         </div>
-        <div class="week" role="group" aria-label="День недели" hidden></div>
+        <p class="rest-tip" id="rest-wed" role="tooltip" hidden>
+          В понедельник качала ноги, вчера спину и пресс. Сегодня в зал не иду.
+        </p>
+        <p class="rest-tip" id="rest-fri" role="tooltip" hidden>
+          После вчерашнего суперсета даю квадрам отдохнуть. Завтра болгарские.
+        </p>
+        <p class="rest-tip" id="rest-sun" role="tooltip" hidden>
+          На этой неделе я уже три раза качала жопу. Следующая тренировка в
+          понедельник.
+        </p>
         <div class="schedule" aria-live="polite">
-          <article aria-label="Понедельник">
-            <h2>
+          <article id="workout-mon" aria-label="Понедельник">
+            <h3>
               Жопа и задняя поверхность бедра<span class="duration"
                 >Примерно 55–70 мин</span
               >
-            </h2>
+            </h3>
             <details id="warmup-mon">
               <summary><span>Разминка</span><b>5–10 мин</b></summary>
               <p>
@@ -120,8 +165,7 @@
               </p>
               <p>
                 Если я с грустным лицом просто машу ногами туда-сюда, это уже
-                моя тренировка на плоскую жопу. На обратном пути придерживаю
-                вес.
+                тренировка на плоскую жопу. На обратном пути придерживаю вес.
               </p>
             </details>
             <details id="move-6" data-pair="Суперсет на 3 круга">
@@ -190,10 +234,10 @@
               </p>
             </details>
           </article>
-          <article aria-label="Вторник">
-            <h2>
+          <article id="workout-tue" aria-label="Вторник">
+            <h3>
               Верх и пресс<span class="duration">Примерно 50–65 мин</span>
-            </h2>
+            </h3>
             <details id="warmup-tue">
               <summary><span>Разминка</span><b>5–10 мин</b></summary>
               <p>
@@ -388,17 +432,11 @@
               </p>
             </details>
           </article>
-          <article aria-label="Среда">
-            <h2>Сегодня жопа отдыхает</h2>
-            <p>
-              В понедельник качала ноги, вчера спину и пресс. Сегодня в зал не
-              иду.
-            </p>
-          </article>
-          <article aria-label="Четверг">
-            <h2>
+
+          <article id="workout-thu" aria-label="Четверг">
+            <h3>
               Ягодицы и квадры<span class="duration">Примерно 50–65 мин</span>
-            </h2>
+            </h3>
             <details id="warmup-thu">
               <summary><span>Разминка</span><b>5–10 мин</b></summary>
               <p>
@@ -506,8 +544,7 @@
                 alt="Жим платформы ногами. Исходное положение и движение."
               />
               <em
-                >А для наушников я делаю жим платформы в глубокую
-                амплитуду.</em
+                >А для наушников я делаю жим платформы в глубокую амплитуду.</em
               >
               <p>
                 Ставлю стопы на ширине плеч. Медленно опускаю платформу примерно
@@ -554,19 +591,13 @@
               </p>
             </details>
           </article>
-          <article aria-label="Пятница">
-            <h2>Сегодня без зала</h2>
-            <p>
-              После вчерашнего суперсета даю квадрам отдохнуть. Завтра
-              болгарские.
-            </p>
-          </article>
-          <article aria-label="Суббота">
-            <h2>
+
+          <article id="workout-sat" aria-label="Суббота">
+            <h3>
               Болгарские, ягодицы и пресс<span class="duration"
                 >Примерно 60–75 мин</span
               >
-            </h2>
+            </h3>
             <details id="warmup-sat">
               <summary><span>Разминка</span><b>5–10 мин</b></summary>
               <p>
@@ -774,23 +805,93 @@
               </p>
             </details>
           </article>
-          <article aria-label="Воскресенье">
-            <h2>Выходной</h2>
-            <p>
-              На этой неделе я уже три раза качала жопу. Следующая тренировка в
-              понедельник.
-            </p>
-          </article>
         </div>
       </section>
       <section id="food">
         <div class="hero">
-          <h2>Что <i>жрать?</i></h2>
+          <h2><span>Что жрать?</span></h2>
           <p>
             Я сейчас на дефиците. Хочу показать, что я ем и какие продукты у
             меня просто десять из десяти.
           </p>
         </div>
+        <form
+          class="nutrition"
+          aria-labelledby="nutrition-title"
+          autocomplete="off"
+        >
+          <h3 id="nutrition-title">Сколько мне жрать, чтобы росла жопа?</h3>
+          <p>Заюш, вбивай свои параметры. Я посчитаю КБЖУ на день.</p>
+          <div class="parameters">
+            <label
+              >Пол<select name="sex">
+                <option value="female">Женский</option>
+                <option value="male">Мужской</option>
+              </select></label
+            >
+            <label
+              >Возраст, лет<input
+                name="age"
+                inputmode="numeric"
+                required
+                placeholder="От 19"
+            /></label>
+            <label
+              >Рост, см<input
+                name="height"
+                inputmode="decimal"
+                required
+                placeholder="165"
+            /></label>
+            <label
+              >Вес, кг<input
+                name="weight"
+                inputmode="decimal"
+                required
+                placeholder="60"
+            /></label>
+            <label
+              >Активность<select
+                name="activity"
+                aria-describedby="activity-help"
+              >
+                <option value="inactive">Минимальная</option>
+                <option value="low" selected>Невысокая</option>
+                <option value="active">Высокая</option>
+                <option value="veryActive">Очень высокая</option>
+              </select></label
+            >
+            <label
+              >Цель<select name="goal">
+                <option value="maintain">Поддержать вес</option>
+                <option value="lose">Похудеть</option>
+                <option value="gain">Набрать мышцы</option>
+              </select></label
+            >
+          </div>
+          <p id="activity-help"></p>
+          <output aria-atomic="true">
+            <span>Ккал<strong>?</strong></span
+            ><span>Белки, г<strong>?</strong></span
+            ><span>Жиры, г<strong>?</strong></span
+            ><span>Углеводы, г<strong>?</strong></span>
+          </output>
+          <div class="feedback">
+            <span role="status"></span><button type="reset">Сбросить</button>
+          </div>
+          <small
+            >Это ориентир для здоровых взрослых от 19 лет вне беременности и
+            грудного вскармливания. Поддержание считаю по
+            <a
+              href="https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/equations-estimate-energy-requirement.html"
+              >формулам EER</a
+            >. Для похудения вычитаю 10%, для набора прибавляю 5%. На силовых
+            беру
+            <a href="https://pubmed.ncbi.nlm.nih.gov/28698222/"
+              >1,6 г белка на кг веса</a
+            >, на жиры оставляю 30% калорий, остальное на углеводы.</small
+          >
+        </form>
         <div class="grid">
           <article>
             <h3>Что я ем на дефиците</h3>
@@ -843,7 +944,7 @@
               далеко, а я уже хочу жрать, могу схрустеть пачку.
             </p>
             <p>
-              <strong>Bombbar PRO Sticks BBQ.</strong> Ребят, я готова на них
+              <strong>Bombbar PRO Sticks BBQ.</strong> Заюш, я готова на них
               молиться. На вкус что-то типа читоса с сухариками. Я бы их ела
               24/7. А к пиву вообще топ закуска.
             </p>
@@ -851,7 +952,7 @@
         </div>
       </section>
       <section id="faq">
-        <h2>FAQ</h2>
+        <h2><span>FAQ</span></h2>
         <details class="note">
           <summary>Сколько вешать и когда уже можно полежать?</summary>
           <p>
@@ -868,24 +969,6 @@
             10–12, в следующий раз прибавляю по минимуму. Если не успеваю
             восстановиться, убираю подход.
           </p>
-          <p>
-            Кардио у меня сегодня с эллипсом, а не с бывшим. Прогулки тоже
-            считаю. Стараюсь набрать 150 минут умеренной активности в неделю.
-            Сверяюсь с
-            <a
-              href="https://www.cdc.gov/physical-activity-basics/guidelines/adults.html"
-              target="_blank"
-              rel="noopener noreferrer"
-              >CDC</a
-            >
-            и
-            <a
-              href="https://acsm.org/resistance-training-guidelines-update-2026/"
-              target="_blank"
-              rel="noopener noreferrer"
-              >ACSM</a
-            >.
-          </p>
         </details>
         <details class="note">
           <summary>А если сегодня хочется качать только попу?</summary>
@@ -895,18 +978,8 @@
             ягодицы, и ноги.
           </p>
           <p>
-            Хотите большие круглые ягодицы и идеальные бёдра без ушек? Делайте
-            это упражнение два раза в день. Ладно, шутка.
-          </p>
-          <p>
-            У меня жир первым делом откладывается в ягодицах, а когда худею,
-            первым уходит живот. Тут мне повезло с генетикой. Выбрать, куда
-            отложится жир и откуда он уйдёт, я не могу.
-          </p>
-          <p>
-            Но давайте не будем обесценивать мои старания. Такой объём моей жопе
-            даёт во многом жировая ткань. А за счёт мышц попа у меня плотная и
-            стоит. Вот их я и качаю.
+            Кисуль, хочешь большие круглые ягодицы и идеальные бёдра без ушек?
+            Делай это упражнение два раза в день. Ладно, шутка.
           </p>
         </details>
         <details class="note">
@@ -961,23 +1034,177 @@
                 <td>41,2</td>
                 <td>13,4</td>
               </tr>
+              <tr>
+                <th scope="row">Bombbar PRO Sticks BBQ</th>
+                <td>355</td>
+                <td>25</td>
+                <td>4,3</td>
+                <td>49,8</td>
+              </tr>
             </tbody>
           </table>
-          <p>
-            В пачке <strong>Bombbar PRO Sticks BBQ</strong> (60 г) у меня 213
-            ккал, 15 г белка, 2,6 г жиров и 29,9 г углеводов.
-          </p>
         </details>
       </section>
     </main>
     <footer><a href="#top">Наверх</a></footer>
     <script>
+      // Offset the full stroked outline, keeping the selectable heading intact.
+      for (const line of document.querySelectorAll("h1 > span, h2 > span")) {
+        const text = line.textContent;
+        const layers = document.createDocumentFragment();
+        const steps = 60;
+        for (let step = 1; step <= steps; step++) {
+          const layer = document.createElement("span");
+          layer.className = "heading-shadow";
+          layer.setAttribute("aria-hidden", "true");
+          layer.dataset.text = text;
+          layer.style.setProperty("--offset", `${(0.108 * step) / steps}em`);
+          layers.append(layer);
+        }
+        line.append(layers);
+      }
+
+      function setupNutrition(form) {
+        const key = "buttshelf.nutrition";
+        const fields = form.elements;
+        const results = form.querySelectorAll("output strong");
+        const status = form.querySelector('[role="status"]');
+        const activityHelp = form.querySelector("#activity-help");
+        const activities = {
+          inactive: "В основном сижу, из движения только обычные дела по дому.",
+          low: "Помимо обычных дел я регулярно хожу пешком или немного тренируюсь.",
+          active:
+            "Почти каждый день я много хожу быстрым шагом или тренируюсь.",
+          veryActive:
+            "Я много двигаюсь весь день и интенсивно тренируюсь или работаю физически.",
+        };
+        // Stack the hints so the longest one sets the row height.
+        const hints = Object.entries(activities).map(([value, text]) => {
+          const hint = document.createElement("span");
+          hint.textContent = text;
+          activityHelp.append(hint);
+          return { value, hint };
+        });
+        // Health Canada adult EER: intercept, age, height and weight coefficients.
+        const equations = {
+          female: {
+            inactive: [584.9, -7.01, 5.72, 11.71],
+            low: [575.77, -7.01, 6.6, 12.14],
+            active: [710.25, -7.01, 6.54, 12.34],
+            veryActive: [511.83, -7.01, 9.07, 12.56],
+          },
+          male: {
+            inactive: [753.07, -10.83, 6.5, 14.1],
+            low: [581.47, -10.83, 8.3, 14.94],
+            active: [1004.82, -10.83, 6.52, 15.91],
+            veryActive: [-517.88, -10.83, 15.61, 19.11],
+          },
+        };
+        const limits = {
+          age: [19, 120, "Возраст от 19 до 120 полных лет"],
+          height: [80, 260, "Укажи рост в сантиметрах от 80 до 260"],
+          weight: [25, 500, "Укажи вес в килограммах от 25 до 500"],
+        };
+        function calculate() {
+          const { sex, activity, goal } = fields;
+          for (const { value, hint } of hints)
+            hint.setAttribute("aria-hidden", String(value !== activity.value));
+          const numbers = {};
+          let error = "";
+          for (const [name, [min, max, message]] of Object.entries(limits)) {
+            const input = fields.namedItem(name);
+            const raw = input.value.trim().replace(",", ".");
+            const value = Number(raw);
+            const valid =
+              /^\d+(\.\d+)?$/.test(raw) &&
+              value >= min &&
+              value <= max &&
+              (name !== "age" || Number.isInteger(value));
+            input.setAttribute("aria-invalid", String(Boolean(raw) && !valid));
+            if (!valid && raw) error ||= message;
+            if (valid) numbers[name] = value;
+          }
+          const { age, height, weight } = numbers;
+          let values = [];
+          if (age && height && weight) {
+            const [base, a, h, w] = equations[sex.value][activity.value];
+            const maintenance = base + a * age + h * height + w * weight;
+            const calories =
+              maintenance * { lose: 0.9, maintain: 1, gain: 1.05 }[goal.value];
+            const protein = 1.6 * weight;
+            const fat = (calories * 0.3) / 9;
+            const carbs = (calories * 0.7 - protein * 4) / 4;
+            if (goal.value === "lose" && weight / (height / 100) ** 2 < 18.5)
+              error = "При низком весе дефицит лучше обсудить с врачом.";
+            else if (carbs <= 0 || calories < 1000)
+              error =
+                "Проверь параметры. Для этих значений расчёт не подходит.";
+            else values = [calories, protein, fat, carbs];
+          }
+          results.forEach(
+            (node, i) =>
+              (node.textContent = values.length ? Math.round(values[i]) : "?"),
+          );
+          status.textContent =
+            error || (values.length ? "" : "Введи возраст, рост и вес");
+        }
+        try {
+          const saved = JSON.parse(localStorage.getItem(key));
+          for (const input of form.querySelectorAll("input,select")) {
+            const value = saved?.[input.name];
+            if (
+              typeof value === "string" &&
+              (!input.options ||
+                [...input.options].some((option) => option.value === value))
+            )
+              input.value = value;
+          }
+        } catch {
+          // Storage may be unavailable for local files.
+        }
+        form.addEventListener("submit", (event) => event.preventDefault());
+        form.addEventListener("input", () => {
+          calculate();
+          try {
+            localStorage.setItem(
+              key,
+              JSON.stringify(Object.fromEntries(new FormData(form))),
+            );
+          } catch {
+            status.textContent ||= "Браузер не сохранил параметры.";
+          }
+        });
+        form.addEventListener("reset", () => {
+          queueMicrotask(calculate);
+          try {
+            localStorage.removeItem(key);
+          } catch {}
+        });
+        calculate();
+      }
+      setupNutrition(document.querySelector(".nutrition"));
       const week = document.querySelector(".week");
-      const days = document.querySelectorAll(".schedule > article");
+      const days = Array.from(week.querySelectorAll("button"));
       const today = (new Date().getDay() + 6) % 7;
 
       const desktop = window.matchMedia("(min-width: 781px)");
       const notes = document.querySelectorAll(".note");
+      function keepSummaryPosition(event) {
+        const summary = event.currentTarget;
+        const top = summary.getBoundingClientRect().top;
+        // Wait for the native accordion to close the previous panel.
+        requestAnimationFrame(() => {
+          if (!summary.getClientRects().length) return;
+          const shift = summary.getBoundingClientRect().top - top;
+          if (shift) window.scrollBy({ top: shift, behavior: "instant" });
+        });
+      }
+
+      for (const note of notes)
+        note
+          .querySelector("summary")
+          .addEventListener("click", keepSummaryPosition);
+
       function groupNotes() {
         for (const note of notes)
           note.name = desktop.matches ? "extra" : "workout";
@@ -1074,6 +1301,8 @@
           heading.append(count.cloneNode(true));
           summary.after(heading);
           setupVariants(move, button, heading);
+
+          summary.addEventListener("click", keepSummaryPosition);
         }
 
         function updateLayout() {
@@ -1093,26 +1322,104 @@
         desktop.addEventListener("change", updateLayout);
       }
 
-      function selectDay(index) {
-        closeNotes();
-        days.forEach((day, i) => {
-          day.hidden = i !== index;
-          if (day.hidden && !desktop.matches)
-            day.querySelector("details[open]")?.removeAttribute("open");
-          week.children[i].setAttribute("aria-pressed", String(i === index));
+      let visibleTip;
+
+      function hideRestTip() {
+        if (visibleTip) visibleTip.hidden = true;
+        visibleTip = null;
+      }
+
+      function setupRestDay(button) {
+        const tip = document.getElementById(
+          button.getAttribute("aria-describedby"),
+        );
+
+        function showTip(pointer) {
+          if (visibleTip !== tip) {
+            hideRestTip();
+            visibleTip = tip;
+            tip.hidden = false;
+          }
+          const rect = button.getBoundingClientRect();
+          const x = pointer
+            ? pointer.clientX + 12
+            : rect.left + (rect.width - tip.offsetWidth) / 2;
+          const below = rect.bottom + 10;
+          const above = rect.top - tip.offsetHeight - 10;
+          tip.style.left =
+            Math.max(8, Math.min(x, innerWidth - tip.offsetWidth - 8)) + "px";
+          tip.style.top =
+            (below + tip.offsetHeight + 8 <= innerHeight
+              ? below
+              : Math.max(8, above)) + "px";
+        }
+
+        button.addEventListener("pointerenter", (event) => {
+          if (event.pointerType === "mouse") showTip(event);
+        });
+        button.addEventListener("pointermove", (event) => {
+          if (event.pointerType === "mouse" && visibleTip === tip)
+            showTip(event);
+        });
+        button.addEventListener("pointerleave", (event) => {
+          if (event.pointerType === "mouse" && visibleTip === tip)
+            hideRestTip();
+        });
+        button.addEventListener("focus", () => {
+          if (button.matches(":focus-visible")) showTip();
+        });
+        button.addEventListener("blur", () => {
+          if (visibleTip === tip) hideRestTip();
+        });
+        button.addEventListener("click", (event) => {
+          if (event.pointerType === "mouse") return;
+          if (visibleTip === tip) hideRestTip();
+          else showTip();
         });
       }
-      days.forEach((day, index) => {
-        if (day.querySelector("details")) setupWorkout(day);
-        const button = document.createElement("button");
-        button.type = "button";
-        button.textContent = ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"][index];
-        button.setAttribute("aria-label", day.getAttribute("aria-label"));
-        if (index === today) button.setAttribute("aria-current", "date");
-        button.addEventListener("click", () => selectDay(index));
-        week.append(button);
+
+      document.addEventListener("pointerdown", (event) => {
+        if (!event.target.closest(".week [aria-disabled]")) hideRestTip();
       });
-      selectDay(today);
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") hideRestTip();
+      });
+      window.addEventListener("scroll", hideRestTip);
+      window.addEventListener("resize", hideRestTip);
+
+      const workouts = days.filter((button) =>
+        button.hasAttribute("aria-controls"),
+      );
+      function selectDay(selected) {
+        hideRestTip();
+        closeNotes();
+        for (const button of workouts) {
+          const day = document.getElementById(
+            button.getAttribute("aria-controls"),
+          );
+          day.hidden = button !== selected;
+          if (day.hidden && !desktop.matches)
+            day.querySelector("details[open]")?.removeAttribute("open");
+          button.setAttribute("aria-pressed", String(button === selected));
+        }
+      }
+      for (const button of days) {
+        if (button.hasAttribute("aria-disabled")) {
+          setupRestDay(button);
+          continue;
+        }
+        setupWorkout(
+          document.getElementById(button.getAttribute("aria-controls")),
+        );
+        button.addEventListener("click", () => selectDay(button));
+      }
+      days[today].setAttribute("aria-current", "date");
+      selectDay(
+        days
+          .slice(today)
+          .find((button) => button.hasAttribute("aria-controls")) ||
+          workouts[0],
+      );
       week.hidden = false;
     </script>
   </body>
