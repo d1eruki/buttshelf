@@ -14,6 +14,10 @@ const defaults = {
   goal: "maintain",
 };
 const fields = reactive({ ...defaults });
+const canReset = computed(() =>
+  Object.keys(defaults).some((key) => fields[key] !== defaults[key]),
+);
+const activityHint = computed(() => copy.value.hints[fields.activity]);
 const storageError = ref(false);
 try {
   const saved = JSON.parse(localStorage.getItem(storageKey));
@@ -82,7 +86,7 @@ const result = computed(() => {
   const { sex, activity, goal } = fields;
   const error = Object.keys(invalid).find((key) => invalid[key]);
   if (!age || !height || !weight)
-    return { invalid, message: error ? errors[error] : errors.missing };
+    return { invalid, message: error ? errors[error] : "" };
   const [base, a, h, w] = equations[sex][activity];
   const maintenance = base + a * age + h * height + w * weight;
   const calories = maintenance * { lose: 0.9, maintain: 1, gain: 1.05 }[goal];
@@ -108,7 +112,6 @@ const result = computed(() => {
     @submit.prevent
     @reset.prevent="reset"
   >
-    <h3 id="nutrition-title">{{ copy.title }}</h3>
     <p>{{ copy.intro }}</p>
     <div class="parameters grid grid-cols-4 gap-4">
       <label v-for="(field, key) in copy.fields" :key="key"
@@ -117,7 +120,9 @@ const result = computed(() => {
           v-if="field.options"
           v-model="fields[key]"
           :name="key"
-          :aria-describedby="key === 'activity' ? 'activity-help' : null"
+          :aria-describedby="
+            key === 'activity' && activityHint ? 'activity-help' : null
+          "
           @change="save"
         >
           <option
@@ -138,14 +143,7 @@ const result = computed(() => {
           @input="save"
       /></label>
     </div>
-    <p id="activity-help" class="grid">
-      <span
-        v-for="(hint, key) in copy.hints"
-        :key="key"
-        :aria-hidden="key !== fields.activity"
-        >{{ hint }}</span
-      >
-    </p>
+    <p v-if="activityHint" id="activity-help">{{ activityHint }}</p>
     <output class="grid grid-cols-4 text-center" aria-atomic="true"
       ><span v-for="(title, key) in copy.result" :key="key"
         >{{ title
@@ -155,7 +153,10 @@ const result = computed(() => {
       ></output
     >
     <div class="feedback flex items-center justify-between text-accent">
-      <span role="status">{{ result.message }}</span><button type="reset">
+      <span role="status">{{ result.message }}</span><button
+        type="reset"
+        :disabled="!canReset"
+      >
         {{ copy.reset }}
       </button>
     </div>

@@ -6,7 +6,7 @@ import Calculator from "./Calculator.vue";
 <template>
   <section id="food">
     <div class="hero">
-      <Hero :title="$t('food.title')" />
+      <Hero id="nutrition-title" :title="$t('food.calculator.title')" />
       <p>{{ $t("food.intro") }}</p>
     </div>
     <Calculator />
