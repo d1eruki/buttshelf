@@ -20,6 +20,8 @@ import {
   Vector3,
 } from "three";
 
+import { makeMouth } from "./mascotMouth.js";
+
 const { lerp, degToRad } = MathUtils;
 
 function mesh(parent, geometry, material) {
@@ -157,137 +159,6 @@ function addGlasses(parent) {
   }
 }
 
-// Keep the gloss attached to the same surface coordinates through both lip shapes.
-function makeLips(root) {
-  const pieces = [];
-  const cols = 96,
-    rows = 36;
-  for (const sign of [1, -1]) {
-    const geometry = new BufferGeometry(),
-      indices = [],
-      colors = [];
-    for (let i = 0; i <= cols; i++)
-      for (let j = 0; j <= rows; j++) {
-        const u = (i * 2) / cols - 1,
-          t = j / rows;
-        const color = new Color(sign === 1 ? 0xf45a89 : 0xff729f);
-        color.multiplyScalar(0.54 + 0.46 * Math.sin(t * Math.PI) ** 0.38);
-        const reflected = (x, y, w, h) =>
-          Math.exp(-(((u - x) / w) ** 2 + ((t - y) / h) ** 2));
-        const side = Math.abs(u);
-        const gloss =
-          sign === 1
-            ? reflected(Math.sign(u) * 0.14, 0.7 + side * 0.19, 0.103, 0.061) +
-              reflected(0.46, 0.6, 0.038, 0.052)
-            : reflected(
-                Math.sign(u) * 0.257,
-                0.415 - side * 0.57,
-                0.089,
-                0.082,
-              ) +
-              reflected(Math.sign(u) * 0.104, 0.396, 0.025, 0.075) +
-              reflected(0.41, 0.21, 0.027, 0.052);
-        colors.push(
-          ...color
-            .lerp(new Color(0xfff9ff), Math.min(1, gloss * 1.46))
-            .toArray(),
-        );
-        if (i === cols || j === rows) continue;
-        const a = i * (rows + 1) + j,
-          b = a + rows + 1;
-        if (sign > 0) indices.push(a, b, a + 1, b, b + 1, a + 1);
-        else indices.push(a, a + 1, b, b, a + 1, b + 1);
-      }
-    geometry.setIndex(indices);
-    geometry.setAttribute("color", new Float32BufferAttribute(colors, 3));
-    function surface(kiss, smile) {
-      const xyz = [];
-      for (let i = 0; i <= cols; i++) {
-        const u = (i * 2) / cols - 1,
-          f = 1 - u * u;
-        const center = Math.exp((-u * u) / 0.046);
-        const base =
-          1.953 -
-          0.1 * kiss +
-          0.036 * u * (1 - kiss) +
-          0.126 * smile * ((u + 1) / 2) ** 3 -
-          0.057 * smile * f;
-        const side = Math.abs(u);
-        const seam =
-          base +
-          f *
-            lerp(
-              0.052 - 0.037 * center,
-              0.033 * Math.sin(2 * Math.PI * side) - 0.031 * center,
-              kiss,
-            );
-        const crown = f ** 1.87 * (1.09 + 2.56 * u * u - 0.22 * center);
-        const pout =
-          f * (0.49 - 0.068 * Math.exp(-side * 9) + 0.245 * side * f);
-        const edge =
-          base +
-          (sign > 0
-            ? lerp(0.346 * crown, pout, kiss)
-            : -lerp(0.348 * f ** 0.73, 0.521 * (1 - side ** 2.35), kiss));
-        for (let j = 0; j <= rows; j++) {
-          const t = j / rows;
-          const bulge = Math.sin(t * Math.PI) ** 0.64 * f ** 0.51;
-          const fold =
-            sign > 0
-              ? 0.038 * Math.exp(-(((side - 0.12 - 0.38 * t) / 0.065) ** 2))
-              : 0.029 * Math.exp(-((u / 0.09) ** 2));
-          const volume =
-            0.24 + (sign > 0 ? 0.058 * center : 0) - fold * (1 - t);
-          xyz.push(
-            u * lerp(0.673, 0.615, kiss),
-            lerp(seam, edge, t),
-            1.932 +
-              (0.142 + 0.097 * kiss) * f +
-              lerp(0.158, volume, kiss) * bulge -
-              0.081 * t * t * f -
-              0.019 * kiss * center,
-          );
-        }
-      }
-      return new Float32BufferAttribute(xyz, 3);
-    }
-    const [base, ...targets] = [surface(0, 0), surface(1, 0), surface(0, 1)];
-    geometry.morphAttributes.normal = targets.map((target) => {
-      geometry.setAttribute("position", target);
-      geometry.computeVertexNormals();
-      return geometry.attributes.normal.clone();
-    });
-    geometry.setAttribute("position", base);
-    geometry.computeVertexNormals();
-    geometry.morphAttributes.position = targets;
-    pieces.push(
-      mesh(
-        root,
-        geometry,
-        new MeshStandardMaterial({
-          roughness: 0.255,
-          vertexColors: true,
-          side: DoubleSide,
-        }),
-      ),
-    );
-  }
-  // Both halves share the same seam at the first vertex of each column.
-  const seamIndex = (cols / 2) * (rows + 1);
-  function mouthPosition(target) {
-    const lip = pieces[0];
-    lip.getVertexPosition(seamIndex, target);
-    return target.applyMatrix4(lip.matrixWorld);
-  }
-  function pose(kiss, wink) {
-    for (const lip of pieces) {
-      lip.morphTargetInfluences[0] = kiss;
-      lip.morphTargetInfluences[1] = wink;
-    }
-  }
-  return { pose, mouthPosition };
-}
-
 function taperedCurve(parent, material, start, control, end, width, taper) {
   const path = new QuadraticBezierCurve3(start, control, end);
   const geometry = new TubeGeometry(path, 18, width, 8);
@@ -423,7 +294,7 @@ export function createExpressions(model) {
   shadow.onBeforeCompile = shadeShimmer;
   addCrystals(root);
   addGlasses(root);
-  const lips = makeLips(root);
+  const lips = makeMouth(root);
   const irisMaterial = makeIrisMaterial();
 
   function createEye(side, sign) {
@@ -498,12 +369,14 @@ export function createExpressions(model) {
       0.069,
       false,
     );
-    return (x, y, kiss, wink, blink, roll, squint) => {
+    return (x, y, kiss, wink, blink, roll, squint, bite, smirk) => {
       const right = sign > 0;
       const shut = Math.max(
         blink,
         right ? wink : 0,
         squint * (right ? 0.52 : 0.37),
+        bite * (right ? 0.22 : 0.35),
+        smirk * (right ? 0.32 : 0.04),
       );
       const openness = 1 - shut;
       pivot.position.y = 2.987 + sign * 0.057 * (1 - kiss);
@@ -524,40 +397,79 @@ export function createExpressions(model) {
         (right ? 3.596 : 3.464) +
           kiss * (right ? -0.06 : 0.022) +
           wink * (right ? -0.08 : 0.065) +
-          roll * 0.046 -
+          roll * 0.046 +
+          bite * (right ? 0.105 : -0.03) +
+          smirk * (right ? -0.08 : 0.135) -
           squint * 0.05,
         1.72,
       );
       brow.rotation.z = right
-        ? 0.321 - 0.059 * kiss - 0.69 * wink + 0.18 * squint
-        : -0.137 - 0.206 * kiss - 0.159 * wink - 0.27 * squint;
+        ? 0.321 -
+          0.059 * kiss -
+          0.69 * wink +
+          0.18 * squint -
+          0.32 * bite +
+          0.15 * smirk
+        : -0.137 - 0.206 * kiss - 0.159 * wink - 0.27 * squint + 0.32 * smirk;
     };
   }
   const left = createEye("L", -1),
     right = createEye("R", 1);
+  const reactions = ["wink", "kiss", "bite", "smirk"];
   function choose(preferred) {
-    return preferred ?? (Math.random() < 0.5 ? "wink" : "kiss");
+    return preferred ?? reactions[Math.floor(Math.random() * reactions.length)];
   }
-  function pose(name, amount, gaze, blink, turn) {
+  function pose(name, amount, gaze, blink, turn, sweep = 0) {
     const kiss = name === "kiss" ? amount : 0,
       wink = name === "wink" ? amount : 0,
+      lick = name === "lick" ? amount : 0,
+      tongue = name === "tongue" ? amount : 0,
+      bite = name === "bite" ? amount : 0,
+      smirk = name === "smirk" ? amount : 0,
       roll = name === "roll" ? amount : 0,
       squint = name === "squint" ? amount : 0;
     const follow = degToRad(1) * (1 - amount);
     model.parent.rotation.set(
-      -3 * turn.y * follow - 0.062 * kiss - 0.05 * roll,
-      5 * turn.x * follow + 0.095 * kiss - 0.083 * wink,
-      -1.5 * turn.x * follow + 0.021 * kiss - 0.144 * wink + 0.082 * squint,
+      -3 * turn.y * follow -
+        0.062 * kiss -
+        0.05 * roll +
+        0.056 * bite -
+        0.048 * lick,
+      5 * turn.x * follow +
+        0.095 * kiss -
+        0.083 * wink +
+        0.12 * smirk -
+        0.075 * lick,
+      -1.5 * turn.x * follow +
+        0.021 * kiss -
+        0.144 * wink +
+        0.082 * squint -
+        0.067 * bite +
+        0.118 * smirk +
+        0.13 * tongue -
+        0.085 * lick,
       "ZXY",
     );
     const x = lerp(gaze.x, name === "wink" ? 0.137 : 0.092, amount);
     const y = lerp(gaze.y, name === "wink" ? 0.093 : 0.012, amount);
     const gazeX =
-      x - 0.15 * roll + 0.105 * Math.sin(roll * Math.PI) - 0.21 * squint;
-    const gazeY = y + 0.194 * roll - 0.048 * squint;
-    left(gazeX, gazeY, kiss, wink, blink, roll, squint);
-    right(gazeX, gazeY, kiss, wink, blink, roll, squint);
-    lips.pose(kiss, wink);
+      x -
+      0.15 * roll +
+      0.105 * Math.sin(roll * Math.PI) -
+      0.21 * squint -
+      0.092 * bite -
+      0.25 * smirk +
+      0.062 * lick;
+    const gazeY =
+      y +
+      0.194 * roll -
+      0.048 * squint +
+      0.058 * bite +
+      0.025 * smirk +
+      0.095 * tongue;
+    left(gazeX, gazeY, kiss, wink, blink, roll, squint, bite, smirk);
+    right(gazeX, gazeY, kiss, wink, blink, roll, squint, bite, smirk);
+    lips.pose(kiss, wink, bite, smirk, lick, tongue, sweep);
   }
   return { choose, pose, mouthPosition: lips.mouthPosition };
 }

@@ -1,7 +1,7 @@
 {
   "name": "buttshelf",
   "private": true,
-  "version": "0.8.3",
+  "version": "0.8.8",
   "type": "module",
   "scripts": {
     "dev": "vite",

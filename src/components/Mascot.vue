@@ -56,11 +56,14 @@ const reactions = {
   back: "kiss",
   idle: "wink",
   rest: "kiss",
+  "move-6": "squint",
+  "move-12": "squint",
   "move-16": "squint",
   "move-19": "wink",
   "move-8": "wink",
   "move-13": "wink",
   upper: "kiss",
+  variant: "squint",
   switching: "roll",
   splitSquats: "wink",
   quads: "wink",
@@ -76,10 +79,11 @@ function say(topic, volume = 0.125) {
   }
   let index = Math.floor(Math.random() * choices.length);
   if (choices[index] === lastLine) index = (index + 1) % choices.length;
-  lastLine = message.value = choices.splice(index, 1)[0];
+  lastLine = choices.splice(index, 1)[0];
+  message.value = lastLine.text ?? lastLine;
   lastSpeech = performance.now();
   face.react(
-    reactions[topic],
+    lastLine.reaction ?? reactions[topic],
     Math.min(4000, 2100 + message.value.length * 40),
     volume,
   );
@@ -309,6 +313,7 @@ function setupFace(expressions, element, render, breathe) {
   const rest = new Vector2(0.169, 0.001);
   let current = null,
     amount = 0,
+    sweep = 0,
     transition,
     reactionTimer;
   const gaze = rest.clone();
@@ -358,9 +363,21 @@ function setupFace(expressions, element, render, breathe) {
         }
         current = next;
         amount = next ? MathUtils.smoothstep(elapsed - release, 0, 315) : 0;
-        if (!next || amount === 1) transition = null;
+        // Keep the tongue moving across the lip while the expression is held.
+        sweep =
+          next === "lick"
+            ? 2 *
+                MathUtils.smoothstep(
+                  elapsed - release,
+                  180,
+                  transition.duration * 0.74 - release,
+                ) -
+              1
+            : 0;
+        if (!next || (amount === 1 && (next !== "lick" || sweep === 1)))
+          transition = null;
       }
-      expressions.pose(current, amount, gaze, 0, turn);
+      expressions.pose(current, amount, gaze, 0, turn, sweep);
       render();
       if (transition) schedule();
       else if (!current) {
@@ -431,10 +448,16 @@ function setupFace(expressions, element, render, breathe) {
     facePending = false;
     blinkStart = null;
   }
-  function transitionTo(next, volume = 0) {
+  function transitionTo(next, volume = 0, duration = 0) {
     stopMovementSound();
     if (playing.value) {
-      transition = { start: performance.now(), from: amount, next, volume };
+      transition = {
+        start: performance.now(),
+        from: amount,
+        next,
+        volume,
+        duration,
+      };
       schedule();
     } else {
       current = next;
@@ -461,7 +484,7 @@ function setupFace(expressions, element, render, breathe) {
   function react(preferred, duration, volume) {
     pauseEyes();
     clearTimeout(reactionTimer);
-    transitionTo(expressions.choose(preferred), volume);
+    transitionTo(expressions.choose(preferred), volume, duration);
     reactionTimer = setTimeout(dismiss, duration);
   }
   function finishReaction() {
