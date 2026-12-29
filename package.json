@@ -1,7 +1,7 @@
 {
   "name": "buttshelf",
   "private": true,
-  "version": "0.5.0",
+  "version": "0.5.1",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -9,6 +9,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "buttshelf-type": "github:d1eruki/ButtShelfType#v0.1.0",
     "vue": "3.5.48",
     "vue-i18n": "11.7.2"
   },
