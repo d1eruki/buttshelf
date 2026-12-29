@@ -687,5 +687,12 @@
   },
   "footer": {
     "top": "Наверх"
+  },
+  "editorNavigation": {
+    "groups": {
+      "gym": "Тренировки",
+      "footer": "Подвал",
+      "metadata": "Метаданные"
+    }
   }
 }

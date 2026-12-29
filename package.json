@@ -1,7 +1,7 @@
 {
   "name": "buttshelf",
   "private": true,
-  "version": "0.8.0",
+  "version": "0.8.3",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -16,7 +16,7 @@
     "vue-i18n": "11.7.2"
   },
   "devDependencies": {
-    "@d1eruki/content-manifest": "0.8.0",
+    "@d1eruki/content-manifest": "0.9.2",
     "@tailwindcss/vite": "4.3.5",
     "@vitejs/plugin-vue": "6.1.2",
     "prettier": "3.10.3",

@@ -1,1 +1,20 @@
-{}
+{
+  "editorNavigation": {
+    "groups": {
+      "gym": "Workouts",
+      "footer": "Footer",
+      "metadata": "Metadata"
+    }
+  },
+  "hero": {
+    "title": "How do I build my glutes?"
+  },
+  "food": {
+    "calculator": {
+      "title": "How much should I eat to grow my glutes?"
+    }
+  },
+  "faq": {
+    "title": "FAQ"
+  }
+}

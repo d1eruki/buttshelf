@@ -40,7 +40,7 @@ function choice(move) {
   <section
     id="gym"
     class="grid min-h-svh grid-cols-1 content-start py-12 mobile:py-8"
-    :aria-label="gym.label"
+    :aria-label="$t('gym.label')"
   >
     <div
       v-for="(workout, index) in workouts"
