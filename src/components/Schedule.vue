@@ -12,7 +12,7 @@ const props = defineProps({
   current: String,
   selection: String,
 });
-const emit = defineEmits(["toggle"]);
+const emit = defineEmits(["toggle", "choose"]);
 const { tm } = useI18n();
 const gym = computed(() => tm("gym"));
 const variants = reactive({});
@@ -26,6 +26,11 @@ async function toggleWorkout(workout, event) {
   await nextTick();
   if (button.getBoundingClientRect().top < 0)
     button.scrollIntoView({ block: "start", behavior: "instant" });
+}
+function choose(move, id) {
+  if (choice(move) === id) return;
+  variants[move.id] = id;
+  emit("choose", id);
 }
 function choice(move) {
   return variants[move.id] || move.id;
@@ -93,7 +98,7 @@ function choice(move) {
                 class="group/list flex items-center gap-2.5 cursor-pointer border-0 bg-transparent px-2.5 py-4.5 text-left font-sans text-[clamp(16px,1.4vw,19px)] leading-[1.2] font-bold tracking-[-0.03em] text-inherit aria-pressed:bg-ink aria-pressed:text-paper hover:not-aria-pressed:inset-ring-2 hover:not-aria-pressed:inset-ring-accent"
                 :aria-controls="move.id"
                 :aria-pressed="selected(workout) === move.id"
-                @click="emit('toggle', 'exercise', move.id)"
+                @click="emit('toggle', 'exercise', move.id, choice(move))"
               >
                 <ExerciseLabel
                   :item="gym.exercises[choice(move)]"
@@ -108,8 +113,8 @@ function choice(move) {
               :move="move"
               :choice="choice(move)"
               :expanded="selected(workout) === move.id"
-              @toggle="emit('toggle', 'exercise', move.id)"
-              @choose="variants[move.id] = $event"
+              @toggle="emit('toggle', 'exercise', move.id, choice(move))"
+              @choose="choose(move, $event)"
             />
           </template>
         </template>
