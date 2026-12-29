@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Мимика маскота</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        padding: 0 3vw 32px;
+        background: #fff9fc;
+        color: #21151b;
+        font:
+          16px Arial,
+          sans-serif;
+        accent-color: #ec007e;
+      }
+      header,
+      section,
+      figcaption {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+      header {
+        padding: 24px 0;
+        flex-wrap: wrap;
+      }
+      h1 {
+        margin: 0;
+        font:
+          italic bold clamp(30px, 3vw, 54px) Georgia,
+          serif;
+        letter-spacing: -0.055em;
+      }
+      section {
+        flex-wrap: wrap;
+      }
+      button {
+        border: 0;
+        cursor: pointer;
+        background: #ec007e;
+        color: white;
+        font: bold 16px Arial;
+        border-radius: 30px;
+        padding: 13px 20px;
+        min-width: 135px;
+      }
+      input {
+        width: clamp(130px, 20vw, 420px);
+        cursor: pointer;
+      }
+      main {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1vw;
+      }
+      figure {
+        margin: 0;
+        background: white;
+        overflow: hidden;
+        border: 1px solid #efdae4;
+        border-radius: 22px;
+      }
+      canvas {
+        display: block;
+        width: 100%;
+        aspect-ratio: 1.27;
+      }
+      figcaption {
+        padding: 14px 16px;
+        font-weight: bold;
+        letter-spacing: -0.03em;
+        font-size: clamp(16px, 1.2vw, 22px);
+      }
+      span {
+        color: #ec007e;
+        font-size: 14px;
+      }
+      @media (max-width: 1000px) {
+        main {
+          grid-template-columns: repeat(2, 1fr);
+          gap: 12px;
+        }
+      }
+      @media (max-width: 540px) {
+        main {
+          grid-template-columns: 1fr;
+        }
+        header {
+          padding: 12px 0;
+          gap: 10px;
+          position: sticky;
+          top: 0;
+          background: #fff9fc;
+        }
+        section {
+          width: 100%;
+        }
+        input {
+          flex: 1;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Мимика маскота</h1>
+      <section aria-label="Воспроизведение">
+        <input
+          type="range"
+          value="0"
+          min="0"
+          max="1000"
+          aria-label="Фаза анимации"
+        /><button disabled>Загрузка…</button>
+      </section>
+    </header>
+    <main></main>
+    <script type="module" src="/src/mascotPreview.js"></script>
+  </body>
+</html>
