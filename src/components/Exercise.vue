@@ -14,6 +14,12 @@ defineEmits(["toggle", "choose"]);
 const { tm } = useI18n();
 const exercises = computed(() => tm("gym.exercises"));
 const item = computed(() => exercises.value[props.choice]);
+const illustration = computed(() => {
+  const url = media.assets["image.gym.exercises." + props.choice];
+  return url?.startsWith(__SITE_ROOT__ + "assets/images/exercises/")
+    ? url.slice(__SITE_ROOT__.length)
+    : url;
+});
 </script>
 <template>
   <details
@@ -61,13 +67,14 @@ const item = computed(() => exercises.value[props.choice]);
       }"
     >
       <img
-        v-if="media.alt[choice]"
+        v-if="illustration"
+        data-content="image.gym.exercises.*"
         :key="choice"
         class="mx-auto mb-4 block h-auto w-full rounded-[14px]"
-        :src="media.assets.exercises + '#' + choice"
+        :src="illustration"
         width="360"
         height="240"
-        :alt="$t(media.alt[choice])"
+        :alt="item.alt ?? ''"
       />
       <em
         class="block font-serif text-[23px] leading-[1.17] tracking-[-0.02em] text-accent"

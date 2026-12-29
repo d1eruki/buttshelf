@@ -1,3 +1,4 @@
+import { structurePlugin } from "@d1eruki/content-manifest/vite-plugin";
 import { defineConfig } from "vite";
 import vue from "@vitejs/plugin-vue";
 import tailwindcss from "@tailwindcss/vite";
@@ -6,11 +7,14 @@ import media from "./src/content/media.json" with { type: "json" };
 import { networkInterfaces } from "node:os";
 import { readFileSync } from "node:fs";
 
+const siteRoot = "https://d1eruki.github.io/buttshelf/";
 export default defineConfig({
+  define: { __SITE_ROOT__: JSON.stringify(siteRoot) },
   base: "./",
   server: { host: true },
   plugins: [
     vue(),
+    structurePlugin(),
     tailwindcss(),
     {
       name: "mobile-url",
@@ -43,7 +47,17 @@ export default defineConfig({
       name: "offline-page",
       apply: "build",
       buildStart() {
-        for (const fileName of Object.values(media.assets)) {
+        for (const url of new Set(Object.values(media.assets))) {
+          const fileName = url.startsWith(siteRoot + "assets/images/exercises/")
+            ? url.slice(siteRoot.length)
+            : url;
+          if (fileName.startsWith("https://")) continue;
+          if (
+            !/^(assets\/images\/exercises\/move-[A-Za-z0-9]+\.svg|src\/assets\/admin-content\/[a-f0-9-]+\.(jpg|png|webp))$/.test(
+              fileName,
+            )
+          )
+            throw Error("Invalid exercise asset");
           this.emitFile({
             type: "asset",
             fileName,
